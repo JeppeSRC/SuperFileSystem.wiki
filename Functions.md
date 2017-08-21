@@ -52,7 +52,7 @@ __Declaration:__ `void Format(const char* volume_label, byte cluser_size, byte r
 __Parameters:__
 
 - _volume_label:_ Name of the to be formatted volume.
-- _cluster_size:_ Size of one cluster in sectors.
+- _cluster_size:_ Size of one [[cluster|Structure#cluster]] in sectors.
 - _reserved_sectors:_ How many sectors to be reserved and to not be part of the volume.
 
 __Description:__
@@ -65,11 +65,11 @@ __Declaration:__ `qword AllocateCluster(bool setNull = false) const;`
 
 __Parameters:__
 
-- _setNull:_ If true the newly allocated cluster will be set to 0, removing any previous data.
+- _setNull:_ If true the newly allocated [[cluster|Structure#cluster]] will be set to 0, removing any previous data.
 
 __Description:__
 
-Allocates a new cluster, and marks it as used in the tracking sectors.
+Allocates a new [[cluster|Structure#cluster]], and marks it as used in the tracking sectors.
 
 Returns the [[index|Structure#cluster]] of the new cluster.
 
@@ -79,11 +79,11 @@ __Declaration:__ `void  FreeCluster(qword lba) const;`
 
 __Parameters:__
 
-- _lba:_ The [[index|Structure/#cluster]] of the cluster to be freed.
+- _lba:_ The [[index|Structure#cluster]] of the [[cluster|Structure#cluster]] to be freed.
 
 __Description:__
 
-Frees a cluster and marks it as available in the tracking sectors.
+Frees a [[cluster|Structure#cluster]] and marks it as available in the tracking sectors.
 
 ### <a name="create_string"/>CreateString:
 
@@ -189,7 +189,7 @@ __Parameters:__
 
 __Description:__
 
-Writes the code to the mbr. The code must reserve space for the [[SFS_MBR|Structure/#sfs_mbr]]. If size > ([[SFS_MBR|Structure#sfs_mbr]]::ReservedSectors * [[SFS_MBR|Structure#sfs_mbr]]::SectorSize) an [error code](#error) will be returned.
+Writes the code to the mbr. The code must reserve space for the [[SFS_MBR|Structure#sfs_mbr]]. If size > ([[SFS_MBR|Structure#sfs_mbr]]::ReservedSectors * [[SFS_MBR|Structure#sfs_mbr]]::SectorSize) an [error code](#error) will be returned.
 
 ### <a name="write_file"/>WriteFile:
 
