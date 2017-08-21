@@ -71,7 +71,7 @@ __Description:__
 
 Allocates a new cluster, and marks it as used in the tracking sectors.
 
-Returns the [[index|Structure/#cluster]] of the new cluster.
+Returns the [[index|Structure#cluster]] of the new cluster.
 
 ### <a name="free_cluster"/>FreeCluster:
 
@@ -97,7 +97,7 @@ __Description:__
 
 Creates a new string to be used by descriptors in the volume.
 
-Returns a [[SFS_STRING|Structure/#sfs_string]] struct.
+Returns a [[SFS_STRING|Structure#sfs_string]] struct.
 
 ### <a name="free_string"/>FreeString:
 
@@ -130,12 +130,12 @@ __Declaration:__ `qword GetFolderRecursive(const char* path, qword parentLBA = 0
 __Parameters:__
 
 - _path:_ The path to get.
-- _parentLBA:_ The [[cluster index|Structure/#cluster]] of the parent folder.
+- _parentLBA:_ The [[cluster index|Structure#cluster]] of the parent folder.
 - _create:_ If true, will create the folder if it's not found.
 
 __Description:__
 
-Returns the [[cluster index|Structure/#cluster]] of the path relative to the parentLBA. It does this by calling [GetFolder](#get_folder) repetedly. If parentLBA is 0(root folder) then path is the absolute path, from the root folder to the destination folder. 
+Returns the [[cluster index|Structure#cluster]] of the path relative to the parentLBA. It does this by calling [GetFolder](#get_folder) repetedly. If parentLBA is 0(root folder) then path is the absolute path, from the root folder to the destination folder. 
 
 ### <a name="get_folder"/>GetFolder:
 
@@ -144,12 +144,12 @@ __Declaration:__ `qword GetFolder(const char* name, qword parentLBA, bool create
 __Parameters:__
 
 - _name:_ Name of the folder to be returned.
-- _parentLBA:_ The [[cluster index|Structure/#cluster]] of the parent folder.
+- _parentLBA:_ The [[cluster index|Structure#cluster]] of the parent folder.
 - _create:_ If true, will create the folder if it's not found.
 
 __Description:__
 
-Returns the [[cluster index|Structure/#cluster]] of the folder. Unlike [GetFolderRecursive](#get_folder_recursive) GetFolder only gets the folder specified by _name_ in the parent folder specified with _parentLBA_.
+Returns the [[cluster index|Structure#cluster]] of the folder. Unlike [GetFolderRecursive](#get_folder_recursive) GetFolder only gets the folder specified by _name_ in the parent folder specified with _parentLBA_.
 
 ### <a name="create_folder"/>CreateFolder:
 
@@ -158,11 +158,11 @@ __Declaration:__ `qword CreateFolder(const char* path, qword parentLBA = SFS_CLU
 __Parameters:__
 
 - _path:_ The path to the folder.
-- _parentLBA:_ The [[cluster index|Structure/#cluster]] of the parent folder.
+- _parentLBA:_ The [[cluster index|Structure#cluster]] of the parent folder.
 
 __Description:__
 
-Returns the [[cluster index|Structure/#cluster]] of the newly created folder. _path_ is relative to _parentLBA_.
+Returns the [[cluster index|Structure#cluster]] of the newly created folder. _path_ is relative to _parentLBA_.
 
 ### <a name="find_file"/>FindFile:
 
@@ -170,13 +170,13 @@ __Declartaion:__ `SFS_FILE_ENTRY* FindFile(qword folderCluster, const char* name
 
 __Parameters:__ 
 
-- _folderCluster:_ The [[cluster index|Structure/#cluster]] of folder to search for the file.
+- _folderCluster:_ The [[cluster index|Structure#cluster]] of folder to search for the file.
 - _name:_ Name of the file to be found.
 - _create:_ If true, will create a new file of the one is not found.
 
 __Description:__
 
-Returns the [[SFS_FILE_ENTRY|Structure/#sfs_entry]] associated with the file specified in _name_. If _create_ is false and no file is found nullptr will be returned.
+Returns the [[SFS_FILE_ENTRY|Structure#sfs_entry]] associated with the file specified in _name_. If _create_ is false and no file is found nullptr will be returned.
 
 ### <a name="write_boot_code"/>WriteBootCode:
 
@@ -189,7 +189,7 @@ __Parameters:__
 
 __Description:__
 
-Writes the code to the mbr. The code must reserve space for the [[SFS_MBR|Structure/#sfs_mbr]]. If size > ([[SFS_MBR|Structure/#sfs_mbr]]::ReservedSectors * [[SFS_MBR|Structure/#sfs_mbr]]::SectorSize) an [error code](#error) will be returned.
+Writes the code to the mbr. The code must reserve space for the [[SFS_MBR|Structure/#sfs_mbr]]. If size > ([[SFS_MBR|Structure#sfs_mbr]]::ReservedSectors * [[SFS_MBR|Structure#sfs_mbr]]::SectorSize) an [error code](#error) will be returned.
 
 ### <a name="write_file"/>WriteFile:
 
@@ -227,7 +227,7 @@ __Declaration:__ dword DeleteFile(const char* path, qword parentFolder = SFS_CLU
 __Parameters:__
 
 - _path:_ Path to the file.
-- _parentFolder:_ [[Cluster index|Structure/#cluster]] of the parentFolder.
+- _parentFolder:_ [[Cluster index|Structure#cluster]] of the parentFolder.
 
 __Description:__
 
@@ -259,13 +259,13 @@ __Declaration:__ `void ReadCluster(qword offset, qword size, void* data) const;`
 
 __Parameters:__
 
-- _offset:_ Offset in [[clusters|Structure/#cluster]], starting from [[cluster index|Structure/#cluster]] 0.
-- _size:_ Size in [[clusters|Structure/#cluster]]
-- _data:_ Pointer to location where the [[cluster(s)|Structure/#cluster]] will be written.
+- _offset:_ Offset in [[clusters|Structure#cluster]], starting from [[cluster index|Structure#cluster]] 0.
+- _size:_ Size in [[clusters|Structure#cluster]]
+- _data:_ Pointer to location where the [[cluster(s)|Structure#cluster]] will be written.
 
 __Description:__
 
-Reads _size_ amount of [[clusters|Structure/#cluster]] into _data_.
+Reads _size_ amount of [[clusters|Structure#cluster]] into _data_.
 
 ### <a name="write_sector"/>WriteSector:
 
@@ -287,13 +287,13 @@ __Declaration:__ `void WriteCluster(qword offset, qword size, void* data) const;
 
 __Parameters:__
 
-- _offset:_ Offset in [[clusters|Structure/#cluster]], starting from [[cluster index|Structure/#cluster]] 0.
-- _size:_ Size in [[clusters|Structure/#cluster]]
+- _offset:_ Offset in [[clusters|Structure#cluster]], starting from [[cluster index|Structure#cluster]] 0.
+- _size:_ Size in [[clusters|Structure#cluster]]
 - _data:_ Pointer to data.
 
 __Description:__
 
-Writes _size_ amount of [[clusters|Structure/#cluster]] from _data_.
+Writes _size_ amount of [[clusters|Structure#cluster]] from _data_.
 
 ### <a name="get_cluster_size_in_bytes"/>GetClusterSizeInBytes:
 
@@ -305,7 +305,7 @@ __Parameters:__
 
 __Description:__
 
-Returns the amount of available data in a [[cluster|Structure/#cluster]].
+Returns the amount of available data in a [[cluster|Structure#cluster]].
 
 ### <a name="get_entries_in_cluster"/>GetEntriesInCluster:
 
