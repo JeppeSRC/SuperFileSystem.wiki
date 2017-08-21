@@ -2,11 +2,11 @@
 
 SuperFileSystem is a simple file system.
 
-Current Version: 0x0001
+Current Version: `0x0001`
 
 ## Reference:
 * [[Format Structure|Structure]]
-* [[Functions|Functions]]
+* [[Library|Functions]]
 
 
 ## Usage:

@@ -6,21 +6,32 @@ __Note: The offset in sectors is displayed in parentheses__
 
 - 1st sector contains the [SFS_MBR](#sfs_mbr) header and potentially boot code
 - The following sectors are the tracking sectors. ([SFS_MBR](#sfs_mbr)::ReservedSectors)
-- Next up data clusters. ([SFS_MBR](#sfs_mbr)::ReservedSectors + [SFS_MBR](#sfs_mbr)::TrackingSectors)
-- The first [clusters](#cluster) is the root folder. ([SFS_MBR](#sfs_mbr)::ReservedSectors + [SFS_MBR](#sfs_mbr)::TrackingSectors)
-- The second [clusters](#cluster) is the root string cluster. ([SFS_MBR](#sfs_mbr)::ReservedSectors + [SFS_MBR](#sfs_mbr)::TrackingSectors + [SFS_MBR](#sfs_mbr)::ClusterSize * [SFS_MBR](#sfs_mbr)::SectorSize)
+- Next up data [clusters](#cluster). ([SFS_MBR](#sfs_mbr)::ReservedSectors + [SFS_MBR](#sfs_mbr)::TrackingSectors)
+- The first [cluster](#cluster) is the root folder. ([SFS_MBR](#sfs_mbr)::ReservedSectors + [SFS_MBR](#sfs_mbr)::TrackingSectors)
+- The second [cluster](#cluster) is the root string cluster. ([SFS_MBR](#sfs_mbr)::ReservedSectors + [SFS_MBR](#sfs_mbr)::TrackingSectors + [SFS_MBR](#sfs_mbr)::ClusterSize * [SFS_MBR](#sfs_mbr)::SectorSize)
+
+## <a name="cluster"></a>Clusters
+
+A cluster is a group of sectors, defined in [SFS_MBR](#sfs_mbr)::ClusterSize. The last 8 bytes of a cluster will contain the next cluster index, when something requires more than one cluster.
+
+
+
+A cluster has (([SFS_MBR](#sfs_mbr)::ClusterSize * [SFS_MBR](#sfs_mbr)::SectorSize) - 8) bytes available for usage.
 
 ## Tracking
 
 Tracking of all the [clusters](#cluster) is done with sectors. Too minimize wasted space each byte in a sector can track one [clusters](#cluster), a 512 byte sector can then track 4096 [clusters](#cluster). Which makes it somewhat compact compared to only using each byte, reducing the capacity of one sector by 8.
 
-## <a name="cluster"></a>Clusters
+## Files And Folders
 
+Files and folders are represented by the [SFS_FILE_ENTRY](#sfs_entry) struct and are stored in the data [clusters](#cluster). The root directory is the first data [cluster](#cluster), once it's full more [clusters](#cluster) will be allocated.
+
+File and folder descriptors located in the root folder will reside in those [clusters](#cluster). 
 
 
 ## Structs
 
-### <a name="sfs_mbr"></a>SFS_MBR:
+### <a name="sfs_mbr"/>SFS_MBR:
 
 	struct SFS_MBR {
 		byte	Reserved0[3];
@@ -49,7 +60,7 @@ __Description:__
 - DataSectors: is the remaining sectors
 
 
-### <a name="sfs_entry"></a>SFS_FILE_ENTRY:
+### <a name="sfs_entry"/>SFS_FILE_ENTRY:
 
 	struct SFS_FILE_ENTRY { //size: 34
 		SFS_FILE_TYPE	Type; 
@@ -70,7 +81,7 @@ __Description:__
 - LBA: the first cluster contining data. If Type is [SFS_FILE_TYPE_FILE](#sfs_file_type) LBA will point to the contents of the file. Else if it's [SFS_FILE_TYPE_FOLDER](#sfs_file_type) LBA will point to the cluster that will contain the folders data(more files and folders)
 
 
-### <a name="sfs_file_type"></a>SFS_FILE_TYPE:
+### <a name="sfs_file_type"/>SFS_FILE_TYPE:
 
 	enum SFS_FILE_TYPE : byte {
 		SFS_FILE_TYPE_UNUSED,
@@ -78,7 +89,7 @@ __Description:__
 		SFS_FILE_TYPE_FOLDER
 	};
 
-### <a name="sfs_date"></a>SFS_DATE_TIME:
+### <a name="sfs_date"/>SFS_DATE_TIME:
 
 	struct SFS_DATE_TIME { //size: 4
 		word Time;
@@ -96,7 +107,7 @@ __Description:__
 - - Bits 12-15: Month.
 
 
-### <a name="sfs_string"></a>SFS_STRING:
+### <a name="sfs_string"/>SFS_STRING:
 
 	struct SFS_STRING { //size: 5
 		dword Index; 
@@ -108,4 +119,4 @@ __Description:__
 - Index: in the string cluster where it's located.
 - Size: length of the string.
 
-Index 0 starts in the first string cluster. Each string index is 255 bytes 
+Index 0 starts in the first string cluster. Each string index is 255 bytes.
