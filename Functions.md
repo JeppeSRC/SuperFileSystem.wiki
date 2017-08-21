@@ -247,9 +247,88 @@ __Parameters:__
 
 - _offset:_ Offset in sectors.
 - _size:_ Size in sectors.
-- _data:_ Pointer to location where the sector will be written.
+- _data:_ Pointer to location where the sectors will be written.
 
 __Description:__
 
-Reads _size_ amount of sectors and stores them in _data_.
+Reads _size_ amount of sectors into _data_.
 
+### <a name="read_cluster"/>ReadCluster:
+
+__Declaration:__ `void ReadCluster(qword offset, qword size, void* data) const;`
+
+__Parameters:__
+
+- _offset:_ Offset in [[clusters|Structure/#cluster]], starting from [[cluster index|Structure/#cluster]] 0.
+- _size:_ Size in [[clusters|Structure/#cluster]]
+- _data:_ Pointer to location where the [[cluster(s)|Structure/#cluster]] will be written.
+
+__Description:__
+
+Reads _size_ amount of [[clusters|Structure/#cluster]] into _data_.
+
+### <a name="write_sector"/>WriteSector:
+
+__Declaration:__ `void WriteSector(qword offset, qword size, void* data) const;`
+
+__Parameters:__
+
+- _offset:_ Offset in sectors.
+- _size:_ Size in sectors.
+- _data:_ Pointer to data.
+
+__Description:__
+
+Writes _size_ amount of sectors from _data_.
+
+### <a name="write_cluster"/>WriteCluster:
+
+__Declaration:__ `void WriteCluster(qword offset, qword size, void* data) const;`
+
+__Parameters:__
+
+- _offset:_ Offset in [[clusters|Structure/#cluster]], starting from [[cluster index|Structure/#cluster]] 0.
+- _size:_ Size in [[clusters|Structure/#cluster]]
+- _data:_ Pointer to data.
+
+__Description:__
+
+Writes _size_ amount of [[clusters|Structure/#cluster]] from _data_.
+
+### <a name="get_cluster_size_in_bytes"/>GetClusterSizeInBytes:
+
+__Declaration:__ `qword GetClusterSizeInBytes() const;`
+
+__Parameters:__
+
+- None
+
+__Description:__
+
+Returns the amount of available data in a [[cluster|Structure/#cluster]].
+
+### <a name="get_entries_in_cluster"/>GetEntriesInCluster:
+
+__Declaration:__ `template<typename T> qword GetEntriesInCluster() const;`
+
+__Parameters:__
+
+- Template parameter:
+- - T: a data type.
+
+__Description:__
+
+Returns the amount of T that can fit in a cluster.
+
+---
+
+### <a name="error"/>Error Codes:
+
+- SFS_ERROR: Generic error
+- SFS_ERROR_NONE: No error
+- SFS_ERROR_INVALID_PATH: The path doesn't exist.
+- SFS_ERROR_EXIST: Trying to write to a file that already exists.
+
+### <a name="attributes"/>Attributs:
+
+- SFS_ATTR_OVERWRITE: Enables overwriting of existing files.
