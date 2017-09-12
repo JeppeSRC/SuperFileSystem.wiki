@@ -33,7 +33,7 @@ File and folder descriptors located in the root folder will reside in those [clu
 
 ### <a name="sfs_mbr"/>SFS_MBR:
 
-	struct SFS_MBR {
+	struct SFS_MBR { //Size: 45
 		byte	Reserved0[3];
 		word	ID; 
 		word	Version;
